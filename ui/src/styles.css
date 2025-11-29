@@ -1,0 +1,47 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#7c3aed;
+  --muted:#94a3b8;
+  --user:#0ea5e9;
+  --bot:#111827;
+  --glass: rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto; background:linear-gradient(180deg,#071129 0%, #081428 100%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+.app{max-width:880px;margin:24px auto;padding:16px}
+.ui-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-size:28px}
+.brand h1{margin:0;font-size:20px}
+.subtitle{font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:12px;align-items:center}
+.lang select{background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.06);padding:6px;border-radius:6px}
+.tenant{font-size:13px;color:var(--muted)}
+
+/* Chat area */
+.chat-area{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.messages{min-height:360px;display:flex;flex-direction:column;gap:10px;padding:12px;overflow:auto;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02)}
+.chat-bubble{max-width:78%;padding:12px;border-radius:14px;line-height:1.3;box-shadow:0 4px 18px rgba(2,6,23,0.6)}
+.chat-bubble.bot{align-self:flex-start;background:var(--glass);color:#dbeafe}
+.chat-bubble.user{align-self:flex-end;background:linear-gradient(90deg,var(--user),#06b6d4);color:#062024}
+.bubble-text{white-space:pre-wrap;word-break:break-word}
+
+/* input area */
+.input-bar{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,0.02);align-items:center}
+.input-bar input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:16px}
+.input-bar button{padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+.input-bar button:hover{filter:brightness(1.05)}
+
+/* status */
+.status{height:20px;color:var(--muted);padding:6px 12px}
+
+/* responsive */
+@media (max-width:600px){
+  .app{padding:10px;margin:12px}
+  .messages{min-height:260px}
+  .logo{width:48px;height:48px}
+  .brand h1{font-size:16px}
+}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
