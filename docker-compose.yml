@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  responder:
+    build:
+      context: ./service-b-responder
+      dockerfile: Dockerfile
+    container_name: muppet_responder
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - PROVIDER=echo
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: ./service-a-gateway
+      dockerfile: Dockerfile
+    container_name: muppet_gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - RESPONDER_URL=http://responder:4000   # service DNS inside the Compose network
+      - CHUNK_MS=90
+      - CHUNK_MAX=24
+      - LAST_N=20
+      - RETRIES=2
+    depends_on:
+      - responder
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    container_name: muppet_ui
+    ports:
+      - "5173:5173"
+    environment:
+      # NOTE: this value is used by client-side JS; see notes below about host.docker.internal vs localhost
+      - VITE_GATEWAY_URL=http://host.docker.internal:3000
+      - VITE_TENANT_ID=demo-tenant-A
+    restart: unless-stopped
